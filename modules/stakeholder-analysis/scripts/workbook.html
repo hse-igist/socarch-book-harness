@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сила и интерес · Рабочая тетрадь</title>
+<style>
+  :root {
+    --ink: #1b302e;
+    --muted: #536663;
+    --green: #135d50;
+    --pine: #103f39;
+    --mint: #e5f0e9;
+    --copper: #954324;
+    --line: #d8d9ce;
+    --sheet: #fffef9;
+    --gap: clamp(16px, 1.65vw, 28px);
+    --offset: 92px;
+    font: 16px/1.45 "Segoe UI", system-ui, sans-serif;
+    color: var(--ink);
+    background: #f5f2e9;
+    scroll-padding-top: var(--offset);
+  }
+  * { box-sizing: border-box }
+  body { width: min(96%, 1530px); margin: 0 auto; padding: 0 0 28px }
+  h1, h2, h3, p, ul { margin: 0 }
+  h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; line-height: 1.1 }
+  h1 { font-size: clamp(38px, 3.6vw, 56px); letter-spacing: -.04em }
+  h2 { font-size: clamp(26px, 2vw, 34px); letter-spacing: -.025em; margin-bottom: 14px }
+  h3 { font-size: 17px; line-height: 1.3 }
+  button, select, textarea { color: inherit; font: inherit }
+  button, select { cursor: pointer; border-radius: 6px; border: 1px solid var(--line); background: var(--sheet) }
+  button { padding: 8px 12px; font-weight: 600; line-height: 1.3 }
+  button:disabled { cursor: default; opacity: .5 }
+  button:enabled:hover { border-color: var(--green); color: var(--green); background-color: var(--mint) }
+  button[aria-pressed="true"], button.primary { color: white; background: var(--green); border-color: var(--green) }
+  button.primary:hover, button[aria-pressed="true"]:hover { color: white; background: var(--pine) }
+  :focus-visible { outline: 3px solid #b75b26; outline-offset: 2px }
+  .muted { color: var(--muted); font-size: 14px }
+  .code { font: bold 14px/1.3 Consolas, monospace; letter-spacing: .02em }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  header, .exports, .picker, .switch, .tabs, .meta, .choices, .people, .controls {
+    display: flex; align-items: center; gap: 8px;
+  }
+  header { padding: 24px 0; justify-content: space-between; gap: var(--gap) }
+  .eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .13em; color: var(--green); margin-bottom: 6px }
+  .eyebrow span { color: var(--copper); margin-left: 10px }
+  .case { margin-top: 8px; font-size: 15px }
+  .case time::before, .case span::before { content: " · "; color: var(--copper); padding-inline: 4px }
+  .sketch { width: clamp(170px, 21vw, 310px); flex: none }
+  .save { max-width: 350px; text-align: right }
+  .exports { justify-content: end; margin-bottom: 8px }
+  .exports button { font-size: 15px; min-height: 42px }
+  .primary svg { vertical-align: -4px; margin-right: 5px }
+  .picker {
+    position: sticky; top: 0; z-index: 2; padding: 13px var(--gap);
+    background: var(--pine); color: white; gap: 14px; border-radius: 10px 10px 0 0;
+  }
+  .switch { flex: 1; max-width: 640px; min-width: 0 }
+  .switch label { margin-right: 6px; font-size: 15px; font-weight: 600 }
+  select { color: var(--ink); min-width: 0; flex: 1; font-weight: 600; padding: 5px 8px; height: 42px }
+  .switch button { background: transparent; color: white; border-color: #68918b; width: 42px; height: 42px; flex: none; padding: 4px }
+  .switch svg { display: block; margin: auto }
+  .picker :focus-visible { outline-color: #ffc384 }
+  .picker p { font-size: 14px; margin-left: auto; color: #f3f7eb }
+  .tabs { display: none }
+  main {
+    display: grid; grid-template-columns: 1.1fr 1fr 1fr;
+    background: var(--sheet); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 10px 10px;
+  }
+  section { min-width: 0; padding: var(--gap); overflow-wrap: anywhere }
+  section + section { border-left: 1px solid var(--line) }
+  .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px }
+  .filters button {
+    display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    text-align: left; font-size: 13px; padding: 8px; font-weight: 500; min-height: 38px;
+  }
+  .filters span { font-weight: 700; font-variant-numeric: tabular-nums }
+  #records { max-height: max(470px, calc(100dvh - 370px)); overflow: auto; padding-right: 10px; scrollbar-color: #9cafa5 transparent }
+  article { padding: 16px 0 }
+  article + article { border-top: 1px solid var(--line) }
+  .meta { color: var(--muted); font-size: 13px; margin-bottom: 8px; flex-wrap: wrap }
+  .meta .code { color: var(--copper); background: #f9e9dc; padding: 3px 6px; border-radius: 4px }
+  .meta time { margin-left: auto; font-variant-numeric: tabular-nums }
+  .participants { color: var(--green); font-size: 14px; white-space: pre-line; margin: 6px 0 }
+  .excerpt { white-space: pre-wrap; font-size: 15px; line-height: 1.5 }
+  #records > p { margin-top: 16px }
+  #notes label, .caption, .group-title { display: block; font-size: 15px; font-weight: 600; margin-bottom: 5px }
+  textarea {
+    display: block; width: 100%; resize: vertical; min-height: 62px; margin: 0 0 12px;
+    padding: 8px 10px; border: 1px solid #bfc8bf; border-radius: 6px; background: #fffcf6;
+    line-height: 1.35; font-size: 15px;
+  }
+  textarea::placeholder { color: #69736e; opacity: 1 }
+  textarea:focus { background: white; border-color: var(--green) }
+  .choices, .people, .controls { flex-wrap: wrap; gap: 6px }
+  .choices button { min-height: 36px; padding-inline: 10px }
+  .matrix {
+    display: grid; grid-template-columns: auto 1fr 1fr;
+    margin: 16px 0; gap: 4px;
+  }
+  .axis { font-size: 13px; font-weight: 600; color: var(--green); text-align: center; padding: 4px 0 }
+  .vertical { writing-mode: vertical-rl; transform: rotate(180deg); padding: 0 4px }
+  .cell { position: relative; display: flex; min-width: 0 }
+  .zone {
+    position: absolute; inset: 0; width: 100%; height: 100%; padding: 0;
+    background: radial-gradient(#cad8ce 1px, transparent 1px) 50% 50% / 13px 13px #f1f6ee;
+    color: #54736b; border: 1px solid #bccfc1; border-radius: 4px;
+  }
+  .zone[aria-pressed="true"], .zone[aria-pressed="true"]:hover {
+    background: #d9eee2; border-color: var(--green); color: var(--green); box-shadow: inset 0 0 0 1px var(--green);
+  }
+  .zone::after {
+    content: "+"; display: grid; place-items: center; width: 28px; height: 28px; font-size: 20px;
+    font-weight: 400; border: 1px dashed currentColor; border-radius: 50%; margin: auto; background: var(--sheet);
+  }
+  .zone.occupied::after { position: absolute; bottom: 7px; right: 7px }
+  .zone[aria-pressed="true"]::after { content: "✓"; border: 1px solid; font-size: 17px }
+  .cell .people {
+    width: 100%; min-height: 124px; padding: 8px 8px 42px; gap: 5px; align-content: start;
+    pointer-events: none; position: relative;
+  }
+  .person {
+    display: inline-block; pointer-events: auto; max-width: 100%; text-align: left;
+    font-size: 13px; font-weight: 500; padding: 6px 8px;
+  }
+  .person .code { font-size: 12px; margin-right: 2px; color: var(--green) }
+  .person[aria-current="true"] { color: white; border-color: var(--green); background-color: var(--green) }
+  .person[aria-current="true"] .code { color: inherit }
+  .controls button { flex: 1; font-size: 14px; min-height: 40px; padding-inline: 6px }
+  .group-title { margin-top: 18px }
+  @media (max-width: 1170px) {
+    body { width: 98% }
+    .sketch { width: 17vw }
+    .picker p { max-width: 36% }
+    .filters button { font-size: 12px }
+    .controls button { font-size: 13px }
+  }
+  @media (max-width: 1000px) {
+    :root { --offset: 122px }
+    body { width: 96% }
+    .sketch, .picker p { display: none }
+    .picker { display: block; padding: 10px var(--gap) 0 }
+    .switch { max-width: none }
+    .tabs { display: flex; justify-content: center; gap: 22px; font-size: 14px }
+    .tabs a { padding: 10px 0; color: white; text-underline-offset: 4px; text-decoration-color: #8bab9f }
+    main { grid-template-columns: 1fr 1fr }
+    #placement { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line) }
+    .filters button { min-height: 42px; font-size: 13px }
+    textarea { font-size: 16px }
+    .choices button, .controls button, .person { min-height: 40px }
+  }
+  @media (max-width: 740px) {
+    body { width: 100% }
+    header { display: block; padding: 18px var(--gap); position: relative }
+    .case { font-size: 14px }
+    .save { margin-top: 14px; text-align: left; max-width: none }
+    .save p { font-size: 13px }
+    .exports { justify-content: start }
+    .switch label { position: absolute; clip-path: inset(50%) }
+    .switch { gap: 6px }
+    .picker { border-radius: 0 }
+    .tabs { justify-content: space-between; gap: 8px }
+    main { display: block; border-inline: 0 }
+    section + section { border-left: 0; border-top: 1px solid var(--line) }
+    #records { max-height: none; overflow: visible; padding: 0 }
+    .eyebrow { font-size: 11px; letter-spacing: .08em }
+    .case span { display: block; color: var(--muted) }
+    .case span::before { content: none }
+    .cell .people { padding-inline: 4px }
+    .axis { font-size: 12px }
+    .filters button { font-size: 13px }
+    .controls button { font-size: 14px }
+  }
+  @media (max-width: 430px) {
+    .switch button { display: none }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="eyebrow">Анализ стейкхолдеров <span>Шаг 2</span></div>
+    <h1>Сила и интерес</h1>
+    <p class="case"><strong id="title"></strong><time id="date"></time><span>Данные условные</span></p>
+  </div>
+  <svg class="sketch" viewBox="0 0 292 108" fill="none" aria-hidden="true">
+    <defs>
+      <g id="tree" stroke="#497466" stroke-width="1.2">
+        <circle r="12" fill="#e2ead8"/><path d="M-8 3A8 8 0 0 1 3-8M-2-3l4 6m1-5-6 5"/>
+      </g>
+    </defs>
+    <g stroke="#94aa94" stroke-width="1.1">
+      <path d="M2 13H122L212 95H48V47ZM150 13H260V62H279V95H240Z" fill="#e5ebda"/>
+      <path d="M98 2L192 89H283M166 2L259 87M30 77H58L119 16M50 81L115 18" stroke-dasharray="3 4"/>
+      <path d="M65 91L141 16M77 94L153 18" stroke="#f5f2e9" stroke-width="10"/>
+      <path d="M53 11V2M206 12V2M21 95H252M119 2V106M243 3V103" stroke-dasharray="2 5"/>
+    </g>
+    <path d="M20 52H74L104 22H126L184 77H268" stroke="#a8552d" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M188 22H251V56H236V37H211V44Z" fill="#f6dcc1" stroke="#a8552d" stroke-width="1.5"/>
+    <g fill="#a8552d"><circle r="4" cx="19" cy="52"/><circle r="4" cx="268" cy="77"/></g>
+    <use href="#tree" x="39" y="24"/><use href="#tree" x="61" y="31"/>
+    <use href="#tree" x="85" y="15"/><use href="#tree" x="126" y="75"/>
+    <use href="#tree" x="144" y="87"/><use href="#tree" x="269" y="33"/>
+  </svg>
+  <div class="save">
+    <div class="exports">
+      <button id="html" type="button" class="primary">
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/>
+        </svg>Скачать HTML
+      </button>
+      <button id="json" type="button">Заметки JSON</button>
+    </div>
+    <p class="muted">Заметки хранятся до закрытия страницы. Чтобы продолжить позже, скачайте HTML и откройте сохранённую копию.</p>
+  </div>
+</header>
+<noscript>Включите JavaScript в браузере, чтобы открыть документы и заполнить тетрадь.</noscript>
+<div class="picker">
+  <div class="switch">
+    <label for="actor">Участник</label>
+    <select id="actor"></select>
+    <button type="button" id="prev" aria-label="Предыдущий участник">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 4l-6 6 6 6"/></svg>
+    </button>
+    <button type="button" id="next" aria-label="Следующий участник">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4l6 6-6 6"/></svg>
+    </button>
+  </div>
+  <p>Выберите участника, изучите документы и заполните тетрадь своими словами.</p>
+  <nav class="tabs" aria-label="Разделы тетради">
+    <a href="#documents">Документы</a><a href="#notes">Заметки</a><a href="#placement">Матрица</a>
+  </nav>
+</div>
+<main>
+  <section id="documents" aria-labelledby="documents-heading">
+    <h2 id="documents-heading">Документы</h2>
+    <div class="filters" role="group" aria-label="Какие документы показать">
+      <button type="button" data-filter="all">Все документы<span></span></button>
+      <button type="button" data-filter="meeting">Встречи<span></span></button>
+      <button type="button" data-filter="out">Исходящие действия<span></span></button>
+      <button type="button" data-filter="in">Входящие действия<span></span></button>
+    </div>
+    <div id="records" role="region" aria-label="Тексты документов" tabindex="0"></div>
+  </section>
+  <section id="notes" aria-labelledby="notes-heading">
+    <h2 id="notes-heading">Мои заметки</h2>
+    <label for="interest">Интерес</label>
+    <textarea id="interest" rows="2" placeholder="Что участник может получить или потерять?"></textarea>
+    <label for="resource">Ресурс</label>
+    <textarea id="resource" rows="2" placeholder="Чем он может повлиять на решение?"></textarea>
+    <label for="position">Позиция</label>
+    <textarea id="position" rows="2" placeholder="Какую позицию он заявляет?"></textarea>
+    <label for="readiness">Готовность действовать</label>
+    <textarea id="readiness" rows="2" placeholder="Какие шаги он готов предпринять?"></textarea>
+    <label for="basis">Основание</label>
+    <textarea id="basis" rows="3" placeholder="Какие факты объясняют ваш выбор места в матрице? Чего вы пока не знаете?"></textarea>
+    <div class="caption" id="reference-heading">Отметьте коды документов</div>
+    <div id="references" class="choices" role="group" aria-labelledby="reference-heading"></div>
+  </section>
+  <section id="placement" aria-labelledby="matrix-heading">
+    <h2 id="matrix-heading">Матрица</h2>
+    <p class="muted">Нажмите на свободное место в ячейке, чтобы разместить участника. По имени можно открыть его заметки.</p>
+    <div class="matrix" role="group" aria-label="Сила и интерес">
+      <div class="axis vertical">Высокая сила</div>
+      <div class="cell" data-place="high-low"></div>
+      <div class="cell" data-place="high-high"></div>
+      <div class="axis vertical">Низкая сила</div>
+      <div class="cell" data-place="low-low"></div>
+      <div class="cell" data-place="low-high"></div>
+      <div></div><div class="axis">Низкий интерес</div><div class="axis">Высокий интерес</div>
+    </div>
+    <div class="controls">
+      <button type="button" id="unknown">Данных мало</button>
+      <button type="button" id="clear">Снять размещение</button>
+    </div>
+    <div id="uncertain" hidden>
+      <h3 class="group-title">Данных мало</h3>
+      <div class="people"></div>
+    </div>
+    <div id="pending" hidden>
+      <h3 class="group-title">Без размещения</h3>
+      <div class="people"></div>
+    </div>
+  </section>
+</main>
+<div role="status" id="status" class="visually-hidden"></div>
+<script type="application/json" id="case-data">__CASE_JSON__</script>
+<script type="application/json" id="answers">{}</script>
+<script>
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const data = JSON.parse(byId('case-data').textContent);
+  const state = JSON.parse(byId('answers').textContent);
+  // Keep a clean, unrendered template so every export contains a single copy of the notes.
+  const template = document.documentElement.cloneNode(true);
+  const fields = ['interest', 'resource', 'position', 'readiness', 'basis'];
+  const kinds = { statement: 'Заявление', action: 'Действие', meeting: 'Встреча', mandate: 'Полномочие' };
+  const places = {
+    'high-low': 'Высокая сила, низкий интерес', 'high-high': 'Высокая сила, высокий интерес',
+    'low-low': 'Низкая сила, низкий интерес', 'low-high': 'Низкая сила, высокий интерес',
+    unknown: 'Данных мало', pending: 'Без размещения'
+  };
+  const names = Object.fromEntries(data.actors.map(a => [a.id, a.name]));
+  const filters = Array.from(document.querySelectorAll('[data-filter]'));
+  const cells = Array.from(document.querySelectorAll('[data-place]'));
+  const picker = byId('actor');
+  const records = byId('records');
+  const statusLine = byId('status');
+  const dateLabel = (day, style) => new Date(day).toLocaleDateString('ru-RU', {dateStyle: style, timeZone: 'UTC'});
+  const current = () => state.notes[state.selected];
+  let groups;
+  let changed = false;
+
+  function element(tag, text, className) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function button(text, className, action) {
+    const node = element('button', text, className);
+    node.type = 'button';
+    node.addEventListener('click', action);
+    return node;
+  }
+
+  function documentCard(doc) {
+    const card = element('article');
+    const meta = element('div', '', 'meta');
+    const date = element('time', dateLabel(doc.date, 'short'));
+    date.dateTime = doc.date;
+    meta.append(element('span', doc.id, 'code'), element('span', kinds[doc.kind]), date);
+    card.append(meta, element('h3', doc.title));
+    let people = names[doc.actor];
+    if (doc.kind === 'meeting') {
+      people = 'Организатор — ' + people + '\nТакже присутствовали ' + doc.members.map(id => names[id]).join(', ');
+    } else if (doc.target) {
+      people += ' → ' + names[doc.target];
+    }
+    card.append(element('p', people, 'participants'), element('p', doc.text, 'excerpt'));
+    return card;
+  }
+
+  function showGroup(key) {
+    for (const filter of filters) {
+      filter.setAttribute('aria-pressed', filter.dataset.filter === key);
+      filter.querySelector('span').textContent = groups[filter.dataset.filter].length;
+    }
+    records.replaceChildren(...groups[key].map(documentCard));
+    if (!groups[key].length) records.append(element('p', 'В этой группе пока нет документов.', 'muted'));
+    records.scrollTop = 0;
+  }
+
+  function showDocuments(id) {
+    const all = data.records.filter(d => d.actor === id || d.target === id || d.members.includes(id));
+    const actions = all.filter(d => d.kind === 'action' && d.target);
+    groups = {
+      all, meeting: all.filter(d => d.kind === 'meeting'),
+      out: actions.filter(d => d.actor === id), in: actions.filter(d => d.target === id)
+    };
+    showGroup('all');
+    const refs = byId('references');
+    refs.replaceChildren();
+    for (const doc of all) {
+      const ref = button(doc.id, 'code', () => {
+        const codes = current().sources;
+        const hasCode = codes.includes(doc.id);
+        current().sources = hasCode ? codes.filter(code => code !== doc.id) : [...codes, doc.id];
+        ref.setAttribute('aria-pressed', !hasCode);
+        changed = true;
+      });
+      ref.title = doc.title;
+      ref.setAttribute('aria-label', doc.id + ' · ' + doc.title);
+      ref.setAttribute('aria-pressed', current().sources.includes(doc.id));
+      refs.append(ref);
+    }
+  }
+
+  function showPlacement() {
+    const lists = {pending: byId('pending').querySelector('.people'), unknown: byId('uncertain').querySelector('.people')};
+    for (const cell of cells) lists[cell.dataset.place] = cell.querySelector('.people');
+    for (const list of Object.values(lists)) list.replaceChildren();
+    for (const actor of data.actors) {
+      const place = state.notes[actor.id].place;
+      const tag = button('', 'person', () => {
+        selectActor(actor.id);
+        byId('interest').focus();
+      });
+      tag.append(element('span', actor.id, 'code'), ' ', actor.name);
+      tag.setAttribute('aria-current', actor.id === state.selected);
+      tag.setAttribute('aria-label', 'Открыть заметки · ' + actor.name + ' · ' + places[place]);
+      lists[place].append(tag);
+    }
+    for (const cell of cells) {
+      const place = cell.dataset.place;
+      const zone = cell.querySelector('button');
+      zone.classList.toggle('occupied', lists[place].childElementCount > 0);
+      zone.setAttribute('aria-pressed', current().place === place);
+    }
+    byId('pending').hidden = !lists.pending.childElementCount;
+    byId('uncertain').hidden = !lists.unknown.childElementCount;
+    byId('unknown').setAttribute('aria-pressed', current().place === 'unknown');
+    byId('clear').disabled = current().place === 'pending';
+    statusLine.textContent = names[state.selected] + '. ' + places[current().place];
+  }
+
+  function move(place) {
+    if (current().place === place) return;
+    current().place = place;
+    changed = true;
+    showPlacement();
+  }
+
+  function selectActor(id) {
+    // On a phone a different number of documents can push the active section off screen.
+    let section;
+    if (matchMedia('(max-width: 740px)').matches && byId('documents').getBoundingClientRect().top < 130) {
+      section = ['placement', 'notes', 'documents'].map(byId)
+        .find(node => node.getBoundingClientRect().top <= Math.max(130, innerHeight * 0.4));
+    }
+    state.selected = picker.value = id;
+    for (const field of fields) byId(field).value = current()[field] || '';
+    showDocuments(id);
+    showPlacement();
+    if (section) section.scrollIntoView();
+  }
+
+  function step(direction) {
+    const index = (picker.selectedIndex + direction + data.actors.length) % data.actors.length;
+    selectActor(data.actors[index].id);
+  }
+
+  function download(format) {
+    let content, type;
+    if (format === 'html') {
+      // Script data is raw text in HTML. Escape "<" even in user-provided closing tags.
+      template.querySelector('#answers').textContent = JSON.stringify(state).replaceAll('<', '\\u003c');
+      content = '<!doctype html>\n' + template.outerHTML;
+      type = 'text/html';
+    } else {
+      content = JSON.stringify({
+        title: data.title, as_of: data.as_of, notice: data.notice || 'Данные условные',
+        actors: names, places, notes: state.notes
+      }, null, 2);
+      type = 'application/json';
+    }
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([content], {type: type + ';charset=utf-8'}));
+    link.download = 'skver-' + data.as_of + '.' + format;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+    if (format === 'html') changed = false;
+  }
+
+  byId('title').textContent = data.title;
+  byId('date').dateTime = data.as_of;
+  byId('date').textContent = dateLabel(data.as_of, 'long');
+  state.notes ??= {};
+  for (const {id, name} of data.actors) {
+    picker.add(new Option(id + ' · ' + name, id));
+    state.notes[id] ??= {sources: [], place: 'pending'};
+  }
+  picker.addEventListener('change', () => selectActor(picker.value));
+  byId('prev').addEventListener('click', () => step(-1));
+  byId('next').addEventListener('click', () => step(1));
+  for (const filter of filters) filter.addEventListener('click', () => showGroup(filter.dataset.filter));
+  for (const field of fields) {
+    byId(field).addEventListener('input', event => {
+      current()[field] = event.target.value;
+      changed = true;
+    });
+  }
+  for (const cell of cells) {
+    const place = cell.dataset.place;
+    const zone = button('', 'zone', () => move(place));
+    zone.setAttribute('aria-label', places[place]);
+    cell.append(zone, element('div', '', 'people'));
+  }
+  byId('unknown').addEventListener('click', () => move('unknown'));
+  byId('clear').addEventListener('click', () => move('pending'));
+  byId('html').addEventListener('click', () => download('html'));
+  byId('json').addEventListener('click', () => download('json'));
+  window.addEventListener('beforeunload', event => {
+    if (changed) {
+      event.preventDefault();
+      event.returnValue = true;
+    }
+  });
+  selectActor(state.selected || data.actors[0].id);
+</script>
+</body>
+</html>

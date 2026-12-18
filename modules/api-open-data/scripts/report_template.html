@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none'">
+<title>{title}</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f4ef;color:#172f38;font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+main{width:min(1060px,93%);margin:auto;padding:34px 0}
+header{border-top:3px solid #155b51;padding-top:15px}
+.kicker{display:flex;justify-content:space-between;color:#155b51;font-size:13px;letter-spacing:.055em;text-transform:uppercase;font-weight:650;gap:12px;flex-wrap:wrap}
+h1,h2,h3,p,dd{margin:0}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.12}
+h1{font-size:clamp(33px,4vw,45px);margin:17px 0 10px}
+h2{font-size:29px;margin:26px 0 12px}
+h3{font-size:16px;color:#154e48;margin-bottom:5px}
+p,dt,footer{color:#3f5863}
+dl{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:#ceddd8;border:1px solid #ceddd8;border-radius:12px;overflow:hidden;margin:22px 0 12px}
+dl div{padding:13px 18px;background:white}
+dt,small,footer{font-size:14px}
+dd{font:30px Georgia,serif;margin-top:4px;color:#164b45}
+.wrap{overflow:auto;border:1px solid #cad9d4;border-radius:12px}
+table{border-collapse:collapse;width:100%;background:white;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:13px 16px;min-width:95px}
+th{background:#164f49;color:white;font-size:14px;font-weight:530;line-height:1.35;vertical-align:bottom}
+th:first-child,td:first-child{text-align:left;width:38%;min-width:210px}
+th:last-child{min-width:170px}
+td{border-top:1px solid #dbe5e2}
+.pick td{background:#e4f1ec}
+td:last-child{font-weight:650}
+.note{font-size:14px;margin-top:10px}
+blockquote{margin:15px 0;padding:11px 18px;border-left:3px solid #b66c38;background:#f5eadf;color:#653518}
+section{border-top:1px solid #c0ceca;padding:13px 0;break-inside:avoid}
+footer{border-top:2px solid #589289;padding-top:12px}
+@media screen and (max-width:780px){
+dl{grid-template-columns:repeat(2,1fr)}dl div:last-child{grid-column:1/-1}
+thead{display:none}table,tbody,tr{display:block}td{display:flex;justify-content:space-between;gap:15px}
+td,td:first-child,td:last-child{width:auto;min-width:0;padding:7px 12px}
+td:first-child{background:#164f49!important;color:white;font-weight:600}
+td:not(:first-child):before{content:attr(data-label);text-align:left;font-weight:400}
+}
+@media print{@page{size:A4;margin:12mm}body{background:white;font-size:10pt}main{width:100%;padding:0}h1{font-size:23pt}h2{font-size:16pt;margin:12px 0 6px}dl{grid-template-columns:repeat(5,1fr);margin:10px 0}
+dl div{padding:6px}dl div:last-child{grid-column:auto}dd{font-size:17pt}.wrap{overflow:visible}th,td,th:first-child,td:first-child,th:last-child{min-width:0;font-size:9pt;padding:5px}
+th{color:black;background:white}section{padding:6px 0}h3,dt,.note,footer{font-size:9pt}blockquote{margin:7px 0}header,table,dl{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker"><span>Раздел 2.3 &nbsp; / &nbsp; Проверка выгрузки</span><span>{mark}</span></div>
+<h1>{title}</h1>
+<p>{region}</p>
+</header>
+<dl>{metrics}</dl>
+<p>{coverage}</p>
+<h2>Отрасли с наибольшим числом объявлений</h2>
+<div class="wrap" tabindex="0"><table>{table}</table></div>
+<p class="note">{method} {selected}</p>
+<blockquote>{sample}</blockquote>
+<h2>Вывод и проверка</h2>
+{judgment}
+<footer>{origin}<br>{log}</footer>
+</main>
+</body>
+</html>

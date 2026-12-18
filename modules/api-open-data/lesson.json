@@ -1,0 +1,51 @@
+{
+  "module": "api-open-data",
+  "title": "Открытые API и порталы открытых данных",
+  "seed": "examples/jobs",
+  "steps": [
+    {
+      "id": "source",
+      "title": "Выбор источника",
+      "guide": "lessons/source.md",
+      "reading": "2.3.1 и 2.3.2, рисунки 1 и 2, таблица 1",
+      "criteria": [
+        "method",
+        "passport"
+      ]
+    },
+    {
+      "id": "queries",
+      "title": "Страница и вся выдача",
+      "guide": "lessons/queries.md",
+      "reading": "2.3.3, поручение о вакансиях в Ярославской области",
+      "dataset": "vacancies",
+      "criteria": [
+        "parameter",
+        "coverage"
+      ]
+    },
+    {
+      "id": "audit",
+      "title": "Состав выборки и зарплаты",
+      "guide": "lessons/audit.md",
+      "reading": "2.3.3, таблица 2 и рисунок 3",
+      "criteria": [
+        "inclusion",
+        "comparison",
+        "completeness"
+      ],
+      "dataset": "audit"
+    },
+    {
+      "id": "brief",
+      "title": "Решение и проверка вывода",
+      "guide": "lessons/brief.md",
+      "reading": "2.3.3, заключение и вопросы 1–3 для обсуждения",
+      "criteria": [
+        "boundary",
+        "roles",
+        "crosscheck"
+      ]
+    }
+  ]
+}

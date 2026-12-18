@@ -1,0 +1,169 @@
+# Оглавление практикума. Единственное место, где живут номера параграфов.
+# Поля записи: section (номер параграфа или приложения, у служебных разделов пусто), id (имя раздела,
+# после вёрстки не меняется), title, authors, status, необязательное redirect.
+# Статусы: empty (практикума нет), development (практикум в разработке, урока здесь ещё нет),
+# open (урок можно проходить), tested и ready (после живой проверки).
+# Номера и названия соответствуют оглавлению книги от 16.12.2026. Глава 1 сюда не внесена.
+
+- section: ""
+  id: start
+  title: "Первый запуск"
+  authors: "Редакция"
+  status: open
+- section: "2.1"
+  id: public-data-archives
+  title: "Публичные архивы первичных данных"
+  authors: "А. О. Шевченко, А. А. Токарев, И. А. Груздев"
+  status: development
+- section: "2.2"
+  id: open-secondary-sources
+  title: "Открытые источники вторичных данных"
+  authors: "Олег Антопкин"
+  status: development
+- section: "2.3"
+  id: api-open-data
+  title: "Открытые API и порталы открытых данных"
+  authors: "Илья Яськов, А. О. Шевченко"
+  status: open
+- section: "2.4"
+  id: web-social-parsing
+  title: "Парсинг данных открытых сайтов и социальных сетей"
+  authors: "А. О. Шевченко"
+  status: development
+- section: "2.5"
+  id: document-media-parsing
+  title: "Парсинг документов, изображений и видео"
+  authors: "А. О. Шевченко"
+  status: development
+- section: "2.6"
+  id: audio-transcription
+  title: "Аудиоданные и транскрибация"
+  authors: "Олег Антопкин"
+  status: development
+- section: "2.7"
+  id: corpus-preparation
+  title: "Подготовка корпуса данных для анализа"
+  authors: "Vladislav Gusarov"
+  status: development
+- section: "3.1"
+  id: ai-text-coding
+  title: "ИИ в классических методах анализа текстов"
+  authors: "Vladislav Gusarov"
+  status: development
+- section: "3.2"
+  id: rosenthal-public-text-analysis
+  title: "Анализ открытых текстовых данных с применением LLM"
+  authors: "А. А. Токарев, М. И. Князев"
+  status: development
+# Название урока раздела 3.2 у авторов: по нему читатель вызывает практикум фразой из пункта для книги.
+- section: ""
+  id: public-text-analysis
+  title: "Публичные тексты как материал социального исследования"
+  authors: ""
+  status: development
+  redirect: rosenthal-public-text-analysis
+- section: "3.3"
+  id: big-text-analysis
+  title: "Методы анализа очень больших текстовых данных"
+  authors: "Илья Яськов"
+  status: development
+- section: "3.4"
+  id: multimodal-analysis
+  title: "Анализ мультимодальных данных"
+  authors: "А. О. Шевченко, Олег Антопкин"
+  status: development
+# Цифровые респонденты: последний подпункт 3.4, вторая часть того же урока. Первое название авторское, из пункта для книги.
+- section: ""
+  id: synthetic-respondents
+  title: "Синтетические респонденты в качественных исследованиях"
+  authors: ""
+  status: development
+  redirect: multimodal-analysis
+- section: ""
+  id: digital-respondents
+  title: "Цифровые респонденты"
+  authors: ""
+  status: development
+  redirect: multimodal-analysis
+- section: "3.5"
+  id: creating-ontograph
+  title: "Онтограф: как научить искусственный интеллект видеть общество"
+  authors: ""
+  status: development
+# Прежнее название темы 3.5: фраза вызова с ним стоит в пункте для книги.
+- section: ""
+  id: ontograph
+  title: "Методы анализа данных. Онтограф: от цифрового следа к социальному решению"
+  authors: ""
+  status: development
+  redirect: creating-ontograph
+- section: "3.6"
+  id: mnogomodalnye-dannye-pamyati
+  title: "Анализ многомодальных данных для исследования исторической памяти и ценностей"
+  authors: "Мария Борисовна Халиль"
+  status: development
+- section: "3.7"
+  id: community-analytics
+  title: "Анализ больших данных в работе с сообществами"
+  authors: "А. В. Яшина"
+  status: development
+- section: "4.1"
+  id: reflexive-game
+  title: "Идея рефлексивной игры"
+  authors: ""
+  status: empty
+- section: "4.2"
+  id: artificial-and-natural
+  title: "Искусственное и естественное"
+  authors: ""
+  status: empty
+- section: "4.3"
+  id: stakeholder-analysis
+  title: "Анализ стейкхолдеров"
+  authors: ""
+  status: open
+- section: "4.4"
+  id: influence-traces
+  title: "Следы информационных воздействий"
+  authors: "А. О. Шевченко"
+  status: development
+# Название урока раздела 4.4 у автора: по нему читатель вызывает практикум фразой из пункта для книги.
+- section: ""
+  id: bot-network-signals
+  title: "Как проверить подозрение на накрутку комментариев"
+  authors: ""
+  status: development
+  redirect: influence-traces
+# Практикум для 4.5 не планируется.
+- section: "4.5"
+  id: social-effects
+  title: "Общественные эффекты социотехнического проекта"
+  authors: ""
+  status: empty
+- section: "4.6"
+  id: forecasting
+  title: "Сценарное прогнозирование"
+  authors: ""
+  status: empty
+- section: "4.7"
+  id: silicon-other
+  title: "Гипотеза кремниевого другого"
+  authors: ""
+  status: empty
+- section: "Приложение 1"
+  id: career-trajectories
+  title: "Конкретный кейс по использованию инструмента искусственного интеллекта для изучения данных в управлении образовательными и карьерными траекториями"
+  authors: "Мария Матвеева"
+  status: development
+# Прежнее название темы: фраза вызова с ним стоит в пункте для книги.
+- section: ""
+  id: career-trajectories-lesson
+  title: "Анализ данных в управлении образовательными и карьерными траекториями на примере молодежи"
+  authors: ""
+  status: development
+  redirect: career-trajectories
+- section: "Приложение 2"
+  id: social-architect-dashboards
+  title: "Дашборд социального архитектора как технология сборки и публичной демонстрации"
+  authors: ""
+  status: development

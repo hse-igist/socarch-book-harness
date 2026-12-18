@@ -1,0 +1,27 @@
+{
+  "module": "stakeholder-analysis",
+  "title": "Анализ стейкхолдеров",
+  "seed": "examples/square",
+  "steps": [
+    {
+      "id": "profile",
+      "title": "Участник и его интерес",
+      "guide": "lessons/profile.md",
+      "dataset": "card",
+      "criteria": ["position_interest", "resource_action", "limitation"]
+    },
+    {
+      "id": "matrix",
+      "title": "Сила и интерес",
+      "guide": "lessons/matrix.md",
+      "criteria": ["placement", "documented_link", "limitation"]
+    },
+    {
+      "id": "priority",
+      "title": "Первое приглашение",
+      "guide": "lessons/priority.md",
+      "dataset": "dates",
+      "criteria": ["change", "salience", "decision", "limitation"]
+    }
+  ]
+}
