@@ -1,7 +1,7 @@
 ---
 id: stakeholder-analysis
 title: Анализ стейкхолдеров
-authors: "TODO(редактор): автор раздела"
+authors: "Д. И. Земцов"
 summary: Карточки двух участников условного дела, матрица «сила/интерес» и обоснованный выбор, кого пригласить на встречу первым
 reads: [project.md]
 writes: [project.md, practice/]

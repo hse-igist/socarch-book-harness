@@ -104,8 +104,25 @@ class CoreTextsTest(unittest.TestCase):
     def test_claude_md_points_to_agents(self):
         self.assertEqual(read("CLAUDE.md").strip(), "@AGENTS.md")
 
-    def test_principles_is_stub(self):
-        self.assertIn("TODO(редактор)", read("core/principles.md"))
+    def test_principles_hold_the_manifesto_rules(self):
+        text = read("core/principles.md")
+        self.assertNotIn("TODO", text)
+        rules = text.split("## Положения манифеста")[1].split("## Кентаврическая модель")[0]
+        for thesis in ("2.2", "2.3", "3.1", "3.2", "3.3", "3.4", "3.5"):
+            self.assertIn(f"(тезис {thesis})", rules, thesis)
+        for needle in ("раскрыта", "проверен", "принята", "предварительным", "не нейтрален"):
+            self.assertIn(needle, rules, needle)
+        model = text.split("## Кентаврическая модель")[1].split("## Источники")[0]
+        for needle in ("ответственность за результат несёт человек", "§ 3.10", "§ 4.7", "исполнитель, ассистент, противопоказан"):
+            self.assertIn(needle, model, needle)
+        sources = text.split("## Источники")[1]
+        for needle in ("10.31992/0869-3617-2026-35-8-9-12-20", "Creative Commons Attribution 4.0", "под ред. С. В. Володенкова"):
+            self.assertIn(needle, sources, needle)
+
+    def test_section_4_3_names_its_author(self):
+        entry = next(e for e in build.load_book(ROOT) if e["id"] == "stakeholder-analysis")
+        self.assertEqual(entry["authors"], "Д. И. Земцов")
+        self.assertIn('authors: "Д. И. Земцов"', read("modules/stakeholder-analysis/module.md"))
 
     def test_env_example_has_three_keys(self):
         text = read(".env.example")
